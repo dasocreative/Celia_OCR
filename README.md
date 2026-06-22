@@ -1,15 +1,38 @@
-# Celia OCR — local multi-engine OCR bench (Apple Silicon)
+<div align="center">
 
-A minimal, **fully-local** OCR test bench for the Mac (Apple Silicon / M-series).
-Drag in an image or PDF, pick an engine, and get back markdown text, tables,
-formulas, or structured JSON — no cloud, no API keys.
+# 🪶 Celia OCR
 
-Built to evaluate Arabic + Latin document OCR before committing to the full SaaS
-build described in [`glm-ocr-saas-roadmap.html`](glm-ocr-saas-roadmap.html).
+### Local multi-engine OCR bench for Apple Silicon
+
+*Drag in an image or PDF, pick an engine, get back markdown, tables, formulas, or structured JSON — fully offline, no cloud, no API keys.*
+
+<br/>
+
+[![Platform](https://img.shields.io/badge/platform-Apple%20Silicon-black?logo=apple&logoColor=white)](https://support.apple.com/en-us/116943)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![MLX](https://img.shields.io/badge/MLX-Metal%20GPU-ff6f00)](https://github.com/ml-explore/mlx)
+[![Gradio](https://img.shields.io/badge/Gradio-6.x-f97316?logo=gradio&logoColor=white)](https://www.gradio.app/)
+[![PaddleOCR](https://img.shields.io/badge/PaddleOCR-PP--OCRv5-0062ff)](https://github.com/PaddlePaddle/PaddleOCR)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+</div>
 
 ---
 
-## Engines
+A minimal, **fully-local** OCR test bench for the Mac (Apple Silicon / M-series).
+Built to evaluate Arabic + Latin document OCR before committing to the full SaaS
+build described in [`glm-ocr-saas-roadmap.html`](glm-ocr-saas-roadmap.html).
+
+## ✨ Features
+
+- **Three selectable engines** — pick the best tool per request (see table below).
+- **Document parsing** — text / table / formula recognition across all engines.
+- **Structured extraction (JSON)** — schema-guided field extraction (GLM-OCR) with
+  ready-made presets (invoice, ID card, generic) or a custom JSON schema.
+- **Image & multi-page PDF input** — rasterized in-process via PyMuPDF (no poppler).
+- **100% offline** — models download once from Hugging Face, then run locally on the Metal GPU / CPU.
+
+## 🧠 Engines
 
 | Engine | Backend | Best for | Notes |
 | ------ | ------- | -------- | ----- |
@@ -20,33 +43,19 @@ build described in [`glm-ocr-saas-roadmap.html`](glm-ocr-saas-roadmap.html).
 Pick the engine per request in the UI. The first request to a VLM engine is slow
 (model load + Metal shader compile); every request after that is fast.
 
-## Features
-
-- **Document parsing** — text / table / formula recognition across all three engines.
-- **Structured extraction (JSON)** — schema-guided field extraction (GLM-OCR) with
-  ready-made presets (invoice, ID card, generic) or a custom JSON schema.
-- **Inputs** — images and multi-page PDFs (rasterized in-process via PyMuPDF, no poppler).
-
----
-
-## Requirements
+## 📋 Requirements
 
 - Apple Silicon Mac (M-series)
 - macOS 14 (Sonoma) or later
-- Python 3.11 or 3.12 (3.13 is avoided — the gradio/anyio/MLX stack hits a GIL crash on it)
+- Python 3.11 or 3.12 *(3.13 is avoided — the gradio/anyio/MLX stack hits a GIL crash on it)*
 - A few GB free disk for model weights (downloaded lazily on first use)
 
-## Setup
+## 🚀 Quick start
 
 ```bash
 cd "Celia OCR"
 chmod +x setup.sh run.sh
 ./setup.sh          # creates .venv and installs everything
-```
-
-## Run
-
-```bash
 ./run.sh            # launches the UI at http://localhost:7860
 ```
 
@@ -63,16 +72,14 @@ QWEN_VL_MODEL=mlx-community/Qwen2.5-VL-3B-Instruct-4bit ./run.sh
 GLM_OCR_MODEL=mlx-community/GLM-OCR-bf16 ./run.sh
 ```
 
-## Command-line use (no UI)
+### Command-line use (no UI)
 
 ```bash
 source .venv/bin/activate
 python ocr_core.py path/to/document.png Text     # or: Table | Formula
 ```
 
----
-
-## Project layout
+## 📁 Project layout
 
 | File                | Purpose                                                          |
 | ------------------- | ---------------------------------------------------------------- |
@@ -86,7 +93,7 @@ python ocr_core.py path/to/document.png Text     # or: Table | Formula
 | `run.sh`            | Launch the UI with sensible model defaults.                      |
 | `glm-ocr-saas-roadmap.html` | Reference roadmap for the productionized SaaS build.    |
 
-## Where this goes next
+## 🗺️ Where this goes next
 
 When local results look good, the path toward the roadmap is to replace the
 in-process model load with the **OpenAI-compatible mlx-vlm server**
@@ -95,13 +102,18 @@ seam between "local test bench" and "Phase 1 OCR service." For layout-aware
 Markdown + region JSON, add the official **GLM-OCR SDK** (`zai-org/GLM-OCR`,
 runs PP-DocLayout-V3 before OCR) in a separate environment.
 
-## Sources
+## 🔗 Sources
 
+- [Celia Labs](https://celialabs.ai)
 - [GLM-OCR (zai-org, Hugging Face)](https://huggingface.co/zai-org/GLM-OCR)
 - [mlx-vlm](https://github.com/Blaizzy/mlx-vlm)
 - [Qwen2.5-VL (mlx-community)](https://huggingface.co/mlx-community)
 - [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)
 
-## License
+## 📄 License
 
-[MIT](LICENSE)
+Released under the [MIT License](LICENSE).
+
+<div align="center">
+<sub>Built with ❤️ for Apple Silicon · <a href="https://celialabs.ai">Celia Labs</a></sub>
+</div>
