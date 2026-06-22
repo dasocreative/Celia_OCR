@@ -1,0 +1,18 @@
+# GLM-OCR MLX test bench — Apple Silicon (M-series), macOS 14+
+# mlx-vlm must come from git: the glm_ocr architecture isn't in the PyPI
+# release yet. Once a release ships with GLM-OCR support, this can become
+# a plain `mlx-vlm>=<version>` pin.
+git+https://github.com/Blaizzy/mlx-vlm.git
+
+gradio>=6           # 6.x is required: transformers (via mlx-vlm) needs
+                    # huggingface_hub>=1.5, but gradio 5.x imports the removed
+                    # HfFolder from it and fails. (6.x dropped the Textbox
+                    # show_copy_button arg — handled in app.py.)
+Pillow>=10.0
+PyMuPDF>=1.24          # PDF rasterization (no poppler needed)
+
+# Second OCR engine: PaddleOCR PP-OCRv5 — fast CPU pipeline with a dedicated
+# Arabic recognition model (GLM-OCR is weak/slow on Arabic). Models download
+# lazily on first use, per language.
+paddlepaddle>=3.0
+paddleocr>=3.0

@@ -1,0 +1,38 @@
+# Python virtual environment (1.7 GB — never commit)
+.venv/
+venv/
+env/
+
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Hugging Face / model weights (downloaded lazily at runtime)
+*.safetensors
+*.gguf
+*.bin
+models/
+.cache/
+
+# Local sample inputs / OCR outputs
+*.png
+*.jpg
+*.jpeg
+*.pdf
+!docs/**/*.png
+outputs/
+samples/
+
+# Editor / OS / agent
+.claude/
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log

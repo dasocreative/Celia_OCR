@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLM-OCR Document-OCR SaaS — Production Roadmap (A→Z)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#05060c; --panel:#0f1320; --panel2:#161b2c;
+  --line:rgba(255,255,255,.08); --txt:#eef1f8; --muted:#9aa3bd;
+  --acc:#2dd4bf; --acc2:#60a5fa; --acc3:#a78bfa; --warn:#fbbf24;
+  --grad:linear-gradient(120deg,#2dd4bf,#60a5fa);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--acc2);color:#02121f}
+.wrap{max-width:1000px;margin:0 auto;padding:0 26px}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.grad-txt{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bgfx{position:fixed;inset:0;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(95px);opacity:.4}
+.orb.a{width:480px;height:480px;background:#0d9488;top:-150px;left:-120px}
+.orb.b{width:460px;height:460px;background:#1d4ed8;bottom:-120px;right:-90px}
+main{position:relative;z-index:1}
+
+header.hero{padding:130px 26px 70px;text-align:center;max-width:900px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-bottom:22px;border:1px solid var(--line);padding:8px 16px;border-radius:30px;background:rgba(45,212,191,.06)}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.9rem);line-height:1.05;letter-spacing:-1.5px;font-weight:700}
+.hero p{margin-top:22px;color:var(--muted);font-size:1.1rem;max-width:62ch;margin-left:auto;margin-right:auto}
+.hero .meta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--muted)}
+.pill{border:1px solid var(--line);padding:7px 14px;border-radius:30px;background:var(--panel)}
+
+section{padding:54px 0;position:relative}
+.sec-tag{font-family:'JetBrains Mono';font-size:12px;color:var(--acc);letter-spacing:2px;text-transform:uppercase}
+h2.sec-title{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:700;letter-spacing:-.5px;margin:10px 0 18px}
+section p{color:#c7cee0;margin-bottom:14px}
+section p b{color:#fff}
+.lead{font-size:1.06rem;color:var(--muted)!important}
+
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:26px 0}
+.diagram svg{width:100%;height:auto;display:block}
+
+.callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;padding:18px 22px;margin:20px 0}
+.callout b{color:var(--acc)}
+
+/* timeline */
+.timeline{margin-top:30px;border-left:2px solid var(--line);padding-left:0}
+.phase{position:relative;padding:0 0 30px 34px;margin-left:8px}
+.phase::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:2px solid var(--acc)}
+.phase .ph{font-family:'JetBrains Mono';font-size:11.5px;color:var(--acc2);letter-spacing:1px;text-transform:uppercase}
+.phase h3{font-size:1.22rem;margin:5px 0 6px}
+.phase p{color:#c2c9dc;font-size:.95rem;margin-bottom:8px}
+.phase .out{font-size:.82rem;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;display:inline-block}
+.phase .out b{color:var(--acc)}
+
+table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.9rem;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:'Space Grotesk';font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--acc);background:var(--panel2)}
+td.k{font-weight:600;color:#fff}
+.price{font-family:'JetBrains Mono';color:#bdf3e8}
+tr:hover td{background:rgba(255,255,255,.02)}
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(45,212,191,.15);color:#7ff0e0;margin-left:4px}
+.tag.b{background:rgba(96,165,250,.15);color:#bcd8ff}
+.tag.w{background:rgba(251,191,36,.15);color:#ffe08a}
+
+ol.steps{margin:18px 0 8px;padding-left:0;counter-reset:s;list-style:none}
+ol.steps li{position:relative;padding:14px 16px 14px 56px;margin-bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:#c7cee0;font-size:.93rem}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:28px;height:28px;border-radius:8px;background:var(--grad);color:#04222b;font-family:'Space Grotesk';font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+ol.steps li b{color:#fff}
+
+.rec{background:linear-gradient(135deg,rgba(45,212,191,.12),rgba(96,165,250,.07));border:1px solid rgba(96,165,250,.3);border-radius:18px;padding:26px 28px;margin:24px 0}
+.rec h4{color:var(--acc);font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.rec p{color:#dfe6f4;margin:0}
+
+footer{padding:48px 0;border-top:1px solid var(--line);margin-top:40px;color:var(--muted);font-size:.82rem}
+footer a{color:var(--acc2);text-decoration:none}
+.sources{margin-top:14px;line-height:1.9}
+.reveal{opacity:0;transform:translateY(28px)}
+.disclaimer{margin-top:22px;font-size:.78rem;color:#6b7390}
+</style>
+</head>
+<body>
+<div class="bgfx"><div class="orb a"></div><div class="orb b"></div></div>
+<main>
+<header class="hero">
+  <div class="eyebrow">Production Roadmap · 17 June 2026</div>
+  <h1>Shipping a <span class="grad-txt">GLM-OCR</span> document-OCR SaaS, A to Z.</h1>
+  <p>From proof-of-concept to a billable, scalable service: the architecture, the phased plan, how to finetune for Arabic, Tamazight and beyond, the hardware you'll actually need, and whether to bolt on an LLM or ship raw OCR.</p>
+  <div class="meta">
+    <span class="pill">Core: <b>GLM-OCR 0.9B</b> (MIT)</span>
+    <span class="pill"><b>7</b>-phase plan</span>
+    <span class="pill">Finetuning + hardware + LLM options</span>
+  </div>
+</header>
+
+<!-- ARCHITECTURE -->
+<section>
+  <div class="wrap">
+    <div class="reveal sec-tag">A — Architecture</div>
+    <h2 class="reveal sec-title">The reference pipeline</h2>
+    <p class="reveal lead">A document flows in through one of three doors, gets queued and stored, is normalized, then parsed by the GLM-OCR engine into structured markdown/JSON. From there it either returns as-is, or passes through an optional LLM layer for extraction, classification, Q&amp;A or translation before delivery.</p>
+    <div class="diagram reveal">
+      <svg viewBox="0 0 920 670" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Inter',sans-serif">
+        <title>GLM-OCR document-OCR SaaS pipeline architecture</title>
+        <defs>
+          <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7c8398"/></marker>
+          <marker id="ahb" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#60a5fa"/></marker>
+        </defs>
+        <rect x="0" y="0" width="920" height="670" rx="18" fill="#0d1019"/>
+        <text x="34" y="34" fill="#e9edf6" font-size="17" font-weight="700">Document-OCR SaaS · reference architecture</text>
+        <text x="34" y="52" fill="#9aa3bd" font-size="11.5">Built on GLM-OCR (0.9B VLM). Solid = required path · dashed = optional LLM understanding layer</text>
+        <g fill="#6f7790" font-size="10.5" font-weight="600" letter-spacing="1.5" text-anchor="middle">
+          <text x="460" y="84">1 · CLIENT INGESTION</text><text x="460" y="156">2 · API GATEWAY</text>
+          <text x="460" y="232">3 · QUEUE &amp; OBJECT STORAGE</text><text x="460" y="308">4 · PREPROCESSING WORKERS</text>
+          <text x="460" y="384">5 · OCR ENGINE — CORE</text><text x="460" y="476">6 · UNDERSTANDING — OPTIONAL BRANCH</text>
+          <text x="460" y="568">7 · DELIVERY</text>
+        </g>
+        <g font-size="12.5" text-anchor="middle">
+          <rect x="70" y="92" width="200" height="42" rx="9" fill="#161b2c" stroke="#2a3350"/><text x="170" y="118" fill="#e9edf6">Web app / dashboard</text>
+          <rect x="360" y="92" width="200" height="42" rx="9" fill="#161b2c" stroke="#2a3350"/><text x="460" y="118" fill="#e9edf6">REST API</text>
+          <rect x="650" y="92" width="200" height="42" rx="9" fill="#161b2c" stroke="#2a3350"/><text x="750" y="118" fill="#e9edf6">Batch / SFTP drop</text>
+        </g>
+        <rect x="260" y="164" width="400" height="44" rx="9" fill="#161b2c" stroke="#2a3350"/>
+        <text x="460" y="186" fill="#e9edf6" font-size="12.5" text-anchor="middle">API gateway</text><text x="460" y="201" fill="#9aa3bd" font-size="10.5" text-anchor="middle">auth · rate-limit · billing</text>
+        <g font-size="12.5" text-anchor="middle">
+          <rect x="160" y="240" width="250" height="44" rx="9" fill="#161b2c" stroke="#2a3350"/><text x="285" y="262" fill="#e9edf6">Job queue</text><text x="285" y="277" fill="#9aa3bd" font-size="10.5">Redis / SQS</text>
+          <rect x="510" y="240" width="250" height="44" rx="9" fill="#161b2c" stroke="#2a3350"/><text x="635" y="262" fill="#e9edf6">Object storage</text><text x="635" y="277" fill="#9aa3bd" font-size="10.5">S3 — raw files</text>
+        </g>
+        <rect x="260" y="316" width="400" height="44" rx="9" fill="#161b2c" stroke="#2a3350"/>
+        <text x="460" y="338" fill="#e9edf6" font-size="12.5" text-anchor="middle">Preprocess workers</text><text x="460" y="353" fill="#9aa3bd" font-size="10.5" text-anchor="middle">split · deskew · normalize · render</text>
+        <rect x="230" y="392" width="460" height="58" rx="11" fill="#0d3b39" stroke="#2dd4bf" stroke-width="1.6"/>
+        <text x="460" y="416" fill="#bff7ec" font-size="13.5" font-weight="700" text-anchor="middle">GLM-OCR inference service</text>
+        <text x="460" y="434" fill="#8fe4d6" font-size="10.8" text-anchor="middle">vLLM / SGLang on GPU · autoscaled · → structured markdown / JSON</text>
+        <rect x="110" y="484" width="280" height="48" rx="9" fill="#161b2c" stroke="#2a3350"/>
+        <text x="250" y="505" fill="#e9edf6" font-size="12.5" text-anchor="middle">OCR result only</text><text x="250" y="521" fill="#9aa3bd" font-size="10.5" text-anchor="middle">text + layout + tables</text>
+        <rect x="520" y="484" width="290" height="48" rx="9" fill="#12233f" stroke="#60a5fa" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="665" y="505" fill="#cfe3ff" font-size="12.5" text-anchor="middle">Optional LLM layer</text><text x="665" y="521" fill="#9ec3f5" font-size="10.5" text-anchor="middle">extract · classify · Q&amp;A · translate</text>
+        <rect x="230" y="544" width="460" height="46" rx="9" fill="#161b2c" stroke="#2a3350"/>
+        <text x="460" y="566" fill="#e9edf6" font-size="12.5" text-anchor="middle">Results DB · webhook · API response</text><text x="460" y="581" fill="#9aa3bd" font-size="10.5" text-anchor="middle">Postgres + JSON store</text>
+        <text x="460" y="628" fill="#6f7790" font-size="11" text-anchor="middle">Cross-cutting: observability (latency, CER) · audit logging · PII handling · cost metering</text>
+        <g stroke="#7c8398" stroke-width="1.4" fill="none" marker-end="url(#ah)">
+          <path d="M170,134 L300,162"/><path d="M460,134 L460,162"/><path d="M750,134 L620,162"/>
+          <path d="M400,208 L300,238"/><path d="M520,208 L630,238"/>
+          <path d="M300,284 L400,314"/><path d="M620,284 L520,314"/>
+          <path d="M460,360 L460,390"/><path d="M400,450 L260,482"/><path d="M250,532 L420,544"/>
+        </g>
+        <g stroke="#60a5fa" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#ahb)">
+          <path d="M520,450 L660,482"/><path d="M665,532 L500,545"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section>
+  <div class="wrap">
+    <div class="reveal sec-tag">B — Roadmap</div>
+    <h2 class="reveal sec-title">Seven phases to production</h2>
+    <p class="reveal lead">A realistic path of roughly 3–5 months for a small team. Each phase ends with a concrete, testable deliverable so you never build ahead of validation.</p>
+    <div class="timeline reveal">
+      <div class="phase">
+        <div class="ph">Phase 0 · Week 1–2</div>
+        <h3>Validate &amp; scope</h3>
+        <p>Collect a representative sample of real target documents. Run stock GLM-OCR against them and measure baseline accuracy (Character Error Rate, table fidelity, reading order). Decide your wedge: which document types, which languages, which output schema. Confirm licensing (GLM-OCR is MIT; layout component Apache-2.0) is compatible with commercial resale.</p>
+        <span class="out">Deliverable: <b>baseline accuracy report + go/no-go</b></span>
+      </div>
+      <div class="phase">
+        <div class="ph">Phase 1 · Week 2–4</div>
+        <h3>Stand up the core OCR service</h3>
+        <p>Serve GLM-OCR behind vLLM (or SGLang) on a single GPU. Wrap it in a minimal API that accepts a file and returns structured markdown/JSON. Get end-to-end latency and throughput numbers. No queue, no scaling yet — just prove the engine works on your hardware.</p>
+        <span class="out">Deliverable: <b>working OCR endpoint + throughput baseline</b></span>
+      </div>
+      <div class="phase">
+        <div class="ph">Phase 2 · Week 4–7</div>
+        <h3>Build the pipeline</h3>
+        <p>Add ingestion (upload + REST + batch), an API gateway with auth and rate-limiting, a job queue, object storage for raw files, and preprocessing workers (PDF splitting, deskew, normalization, page rendering). Persist results to a database. This turns a model into a system.</p>
+        <span class="out">Deliverable: <b>async, multi-tenant pipeline</b></span>
+      </div>
+      <div class="phase">
+        <div class="ph">Phase 3 · Week 6–11 (parallel)</div>
+        <h3>Finetune for your languages &amp; domains</h3>
+        <p>If baseline accuracy on Arabic, Tamazight or your niche documents isn't good enough, finetune (details in section C). Run in parallel with Phase 2 — the data work is the long pole. Ship the adapter only when it beats baseline on a held-out test set.</p>
+        <span class="out">Deliverable: <b>finetuned model beating baseline on held-out set</b></span>
+      </div>
+      <div class="phase">
+        <div class="ph">Phase 4 · Week 9–12</div>
+        <h3>Decide the understanding layer</h3>
+        <p>Choose: ship raw OCR, or add an LLM for extraction/Q&amp;A/translation (section D). Start with OCR-only and rules; add an LLM only where customers need structured fields or answers, since it adds cost and latency.</p>
+        <span class="out">Deliverable: <b>OCR-only and/or LLM-enriched output modes</b></span>
+      </div>
+      <div class="phase">
+        <div class="ph">Phase 5 · Week 11–16</div>
+        <h3>Productionize</h3>
+        <p>Autoscaling and GPU pooling, retries and dead-letter queues, observability (latency, CER drift, cost per page), security and PII handling, audit logs, usage metering and billing, and SLAs. Load-test to your target throughput.</p>
+        <span class="out">Deliverable: <b>scalable, observable, billable service</b></span>
+      </div>
+      <div class="phase">
+        <div class="ph">Phase 6 · Ongoing</div>
+        <h3>Launch &amp; iterate</h3>
+        <p>Onboard pilot customers, capture failure cases, feed them back into finetuning, and expand language/document coverage. Track unit economics (cost per page vs. price per page) and tune GPU utilization.</p>
+        <span class="out">Deliverable: <b>live SaaS + continuous-improvement loop</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINETUNING -->
+<section>
+  <div class="wrap">
+    <div class="reveal sec-tag">C — Finetuning</div>
+    <h2 class="reveal sec-title">Adapting GLM-OCR to Arabic, Tamazight &amp; more</h2>
+    <p class="reveal lead">GLM-OCR is open-weight, so finetuning is fully supported. Zhipu's official path uses LLaMA-Factory; Unsloth offers low-VRAM LoRA. The model is tiny (0.9B), so adaptation is cheap — the real work is the dataset, especially for low-resource scripts.</p>
+    <ol class="steps reveal">
+      <li><b>Define the target.</b> Enumerate scripts and directions: Arabic (right-to-left, diacritics, ligatures), Tamazight in Tifinagh (and the Latin/Arabic-script Amazigh variants you care about), plus any domain layouts (invoices, IDs, contracts).</li>
+      <li><b>Collect real data.</b> Gather scanned/photographed documents in each language with verified ground-truth transcriptions (markdown/text). Clear the licensing for anything you train on and resell.</li>
+      <li><b>Generate synthetic data.</b> Essential for Tifinagh and other low-resource scripts: render large text corpora in multiple fonts → page images, then augment (noise, blur, rotation, skew, varied backgrounds). This manufactures the labeled volume real scans can't provide.</li>
+      <li><b>Format the dataset.</b> Build (image + instruction prompt → target text) pairs and split into train / validation / test. Keep a clean held-out test set per language for honest evaluation.</li>
+      <li><b>Train with LoRA/QLoRA.</b> Use LLaMA-Factory (official) or Unsloth. Mix in some of the model's original-language data to prevent catastrophic forgetting. A single 24–48 GB GPU is enough for a 0.9B model.</li>
+      <li><b>Evaluate rigorously.</b> Measure CER/WER per language, table fidelity (TEDS), and reading-order correctness — especially the RTL/bidirectional behavior for Arabic. Compare against the stock baseline; only ship if it wins.</li>
+      <li><b>Error-analyze &amp; iterate.</b> Mine the worst failures, add targeted samples, retrain. Consider format-decoupled / RL approaches later for stubborn structure errors.</li>
+      <li><b>Deploy the adapter.</b> Merge the LoRA or serve it with vLLM. Version the model, keep the eval set as a regression gate for every future update.</li>
+    </ol>
+    <div class="callout reveal"><b>Reality check:</b> a published DeepSeek-OCR finetune on a 200K-sample Persian dataset cut Character Error Rate dramatically — strong evidence that LoRA-adapting a small OCR VLM to a new script works well when you have enough (often synthetic) labeled pages.</div>
+  </div>
+</section>
+
+<!-- HARDWARE -->
+<section>
+  <div class="wrap">
+    <div class="reveal sec-tag">D — Hardware</div>
+    <h2 class="reveal sec-title">What you actually need to run it</h2>
+    <p class="reveal lead">GLM-OCR is only 0.9B parameters (~2–4 GB at FP16), so the OCR engine itself is cheap to host. Costs scale with throughput (replicas) and with whether you add a larger LLM understanding model.</p>
+    <table class="reveal">
+      <thead><tr><th>Workload</th><th>Minimum</th><th>Recommended (production)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="k">OCR inference — dev/PoC</td><td>1× 16 GB GPU (T4 / RTX 4060 Ti)</td><td class="price">1× L4 24 GB</td><td>Model fits in 2–4 GB FP16; runs on consumer GPUs via vLLM/SGLang/Ollama</td></tr>
+        <tr><td class="k">OCR inference — at scale</td><td>1–2× L4 / A10</td><td class="price">N× L4 / L40S, autoscaled</td><td>~1.86 PDF pages/sec per GPU; add replicas behind the queue to hit volume</td></tr>
+        <tr><td class="k">LoRA / QLoRA finetune</td><td>1× 24 GB (RTX 4090 / A10)</td><td class="price">1× 48 GB (A6000 / L40S)</td><td>Plenty for a 0.9B model; lets you use larger batches &amp; longer pages</td></tr>
+        <tr><td class="k">Full finetune</td><td>1× A100 40 GB</td><td class="price">1× A100 80 GB</td><td>Rarely needed at 0.9B — LoRA usually suffices</td></tr>
+        <tr><td class="k">+ Self-hosted LLM layer</td><td>1× A100 40 GB (≈7–8B LLM)</td><td class="price">1× A100 80 GB / L40S 48 GB (≈14–32B)</td><td>Only if you self-host the understanding model instead of using an API</td></tr>
+      </tbody>
+    </table>
+    <div class="callout reveal"><b>Cloud vs. on-prem:</b> for variable load, rent autoscaling GPUs (L4/L40S) per-hour and scale to zero overnight. For steady high volume or strict data-residency, owning A10/L40S nodes is cheaper per page. The economics work because the OCR core is small — your biggest cost lever is whether (and how big) an LLM you attach.</div>
+  </div>
+</section>
+
+<!-- LLM OPTIONS -->
+<section>
+  <div class="wrap">
+    <div class="reveal sec-tag">E — LLM pairing</div>
+    <h2 class="reveal sec-title">Add an LLM, or ship raw OCR?</h2>
+    <p class="reveal lead">GLM-OCR converts pages into faithful structured text — it is not a reasoning model. If your customers just need clean text/tables/markdown, ship OCR-only: it's the cheapest and fastest. Add an LLM only when they need natural-language extraction, classification, Q&amp;A, or translation.</p>
+    <table class="reveal">
+      <thead><tr><th>Option</th><th>Best for</th><th>Cost / latency</th><th>Tradeoff</th></tr></thead>
+      <tbody>
+        <tr><td class="k">OCR-only <span class="tag">simplest</span></td><td>Clean text/tables/markdown; downstream handled by rules, regex or templates</td><td class="price">Lowest</td><td>No semantic understanding — you parse fields yourself</td></tr>
+        <tr><td class="k">Small open LLM <span class="tag b">balanced</span></td><td>Field extraction, light Q&amp;A, on-prem privacy (e.g. Qwen3 7–8B, GLM-4.x, Llama 8B)</td><td class="price">Low–medium</td><td>Adds a GPU; good quality for structured extraction</td></tr>
+        <tr><td class="k">Large open LLM</td><td>Complex reasoning, multi-doc synthesis (Qwen3 32B+, GLM-5, DeepSeek)</td><td class="price">Medium–high</td><td>More GPU/VRAM; strongest self-hosted quality</td></tr>
+        <tr><td class="k">Frontier API <span class="tag w">best quality</span></td><td>Hardest reasoning, low volume, fastest to integrate (Claude, GPT, Gemini)</td><td class="price">Per-token</td><td>Data leaves your infra; cost grows with volume</td></tr>
+      </tbody>
+    </table>
+    <div class="rec reveal">
+      <h4>Recommendation</h4>
+      <p>Launch <b>OCR-only</b> to validate demand and keep costs near zero. When customers ask for structured fields or answers, add a <b>small open LLM (Qwen3-VL or GLM-4.x, ~7–8B)</b> self-hosted next to GLM-OCR — it preserves privacy and predictable cost. Reserve a <b>frontier API</b> for premium, low-volume features where reasoning quality matters most and per-call cost is acceptable. Avoid paying for a large LLM on every page when a 2-stage "GLM-OCR → small LLM" pipeline covers ~80% of needs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section>
+  <div class="wrap">
+    <div class="reveal sec-tag">F — Go-live checklist</div>
+    <h2 class="reveal sec-title">Before you charge customers</h2>
+    <p class="reveal">Confirm each of these before opening the doors: <b>licensing</b> cleared for commercial resale (MIT + Apache layout component); <b>accuracy gates</b> in place (per-language CER thresholds as a regression test on every model update); <b>autoscaling &amp; backpressure</b> tested under peak load; <b>security</b> — encryption at rest/in transit, tenant isolation, PII redaction and retention policy; <b>observability</b> — latency, error rate, accuracy drift, and cost-per-page dashboards; <b>billing &amp; quotas</b> wired to real usage; and a <b>human-in-the-loop</b> fallback for low-confidence pages.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Production roadmap compiled 17 June 2026 · GLM-OCR document-OCR SaaS · architecture, finetuning, hardware &amp; LLM pairing.</div>
+    <div class="sources">
+      <strong>Sources:</strong><br>
+      <a href="https://huggingface.co/zai-org/GLM-OCR">GLM-OCR (zai-org, Hugging Face)</a> ·
+      <a href="https://arxiv.org/pdf/2603.10910">GLM-OCR Technical Report (arXiv 2603.10910)</a> ·
+      <a href="https://stable-learn.com/en/glm-ocr-introduction/">StableLearn — GLM-OCR overview</a> ·
+      <a href="https://decodethefuture.org/en/glm-ocr-explained/">DecodeTheFuture — GLM-OCR explained</a> ·
+      <a href="https://unsloth.ai/docs/models/tutorials/deepseek-ocr-2">Unsloth — OCR VLM finetuning guide</a> ·
+      <a href="https://github.com/opendatalab/OmniDocBench">OmniDocBench</a> ·
+      <a href="https://www.digitalocean.com/community/conceptual-articles/vllm-gpu-sizing-configuration-guide">DigitalOcean — vLLM GPU sizing</a>
+    </div>
+    <p class="disclaimer">Hardware figures are practical estimates for a 0.9B VLM; validate against your own throughput and latency targets. Benchmark and licensing details can change — confirm the model card and license on the live repo before commercial launch.</p>
+  </div>
+</footer>
+</main>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.to(".orb.a",{x:70,y:50,repeat:-1,yoyo:true,duration:15,ease:"sine.inOut"});
+gsap.to(".orb.b",{x:-60,y:-40,repeat:-1,yoyo:true,duration:17,ease:"sine.inOut"});
+gsap.from(".hero .eyebrow",{y:18,opacity:0,duration:.7,ease:"power3.out"});
+gsap.from(".hero h1",{y:34,opacity:0,duration:.9,ease:"power3.out",delay:.1});
+gsap.from(".hero p",{y:26,opacity:0,duration:.8,ease:"power3.out",delay:.3});
+gsap.from(".hero .pill",{y:16,opacity:0,stagger:.1,duration:.6,ease:"power3.out",delay:.5});
+gsap.utils.toArray(".reveal").forEach(el=>{
+  gsap.to(el,{y:0,opacity:1,duration:.75,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%"}});
+});
+gsap.utils.toArray(".phase").forEach(el=>{
+  gsap.from(el,{x:-20,opacity:0,duration:.6,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%"}});
+});
+</script>
+</body>
+</html>
